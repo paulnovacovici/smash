@@ -1,0 +1,7 @@
+node_modules/
+dist/
+shots/
+handoff/
+.claude/
+.DS_Store
+*.log

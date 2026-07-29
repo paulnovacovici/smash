@@ -1,0 +1,12 @@
+import puppeteer from 'puppeteer-core';
+const b = await puppeteer.launch({executablePath:'/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',headless:true,args:['--no-sandbox','--enable-unsafe-swiftshader','--use-angle=default']});
+const p = await b.newPage();
+p.on('pageerror',e=>console.log('PAGEERROR',e.message));
+p.on('console',m=>console.log(m.type().toUpperCase(),m.text().slice(0,400)));
+await p.goto('http://127.0.0.1:5173',{waitUntil:'networkidle2'});
+await p.waitForFunction('!!window.SMASH');
+await p.evaluate(()=>window.SMASH.ready);
+const r = await p.evaluate(async()=>{ try{ await window.SMASH.scenario('showcase_bolt'); return 'ok'; }catch(e){ return 'ERR '+e.message+'\n'+e.stack; } });
+console.log(r);
+console.log(JSON.stringify(await p.evaluate(()=>window.SMASH.stats())));
+await b.close();
