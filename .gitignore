@@ -1,7 +1,8 @@
 node_modules/
 dist/
 shots/
-handoff/
+handoff/*
+!handoff/CONVERSATION.txt
 .claude/
 .DS_Store
 *.log
